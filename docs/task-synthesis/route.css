@@ -106,7 +106,7 @@
   counter-reset: phase;
 }
 
-.phase-list li {
+.phase-list > li {
   padding: 20px;
   scroll-margin-top: 16px;
   counter-increment: phase;
@@ -115,7 +115,7 @@
   border-radius: 12px;
 }
 
-.phase-list li:target {
+.phase-list > li:target {
   border-color: var(--teal);
   box-shadow: inset 0 0 0 1px var(--teal);
 }
@@ -184,7 +184,108 @@
   }
 
   .route-overview,
-  .phase-list li {
+  .phase-list > li {
     break-inside: avoid;
+  }
+}
+
+.phase-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.phase-list > li {
+  padding: clamp(16px, 2.6vw, 28px);
+}
+
+.phase-list h4 {
+  margin: 18px 0 6px;
+  font-size: 1rem;
+}
+
+.phase-list p + p {
+  margin-top: 9px;
+}
+
+.field-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.field-list > div,
+.rubric-example {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #f2f5fa;
+}
+
+.field-list dd {
+  margin: 4px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.route-page code,
+.prompt-text {
+  overflow-wrap: anywhere;
+}
+
+.method-steps {
+  margin: 8px 0 14px;
+  padding-left: 1.5em;
+}
+
+.method-steps li {
+  padding: 3px 0;
+  border: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.rubric-example p {
+  margin-top: 5px;
+}
+
+.phase-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.prompt-card {
+  margin: 14px 0;
+  padding: clamp(14px, 2.5vw, 26px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.prompt-card:target {
+  border-color: var(--teal);
+}
+
+.prompt-card h2 {
+  margin: 0 0 8px;
+}
+
+.prompt-source {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+.prompt-text {
+  margin: 0;
+  padding: 14px;
+  background: #f2f5fa;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  font: inherit;
+  line-height: 1.65;
+}
+
+@media (max-width: 680px) {
+  .field-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
