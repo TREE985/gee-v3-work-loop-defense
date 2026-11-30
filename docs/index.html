@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GEE v3 从任务构造、轨迹生产到训练、评测与失败归因的交互式工作概览。">
+<title>GEE v3 工作闭环</title>
+<link rel="stylesheet" href="style.css">
+<script src="content.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div><h1>GEE v3 工作闭环</h1><p>从任务构造到模型评测，把失败证据回流到下一轮数据。</p></div>
+      <button type="button" id="fullscreen" class="present" hidden>全屏演示</button>
+    </header>
+    <section class="workspace" aria-label="流程总览">
+      <div class="legend"><span class="blue">训练主线</span><span class="teal">评测反馈</span><span class="amber">轨迹质量</span></div>
+      <div class="diagram" id="diagram">
+        <svg class="routes" viewBox="0 0 1000 392" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="blue-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#2557cb" d="M0 0 10 5 0 10Z"/></marker>
+            <marker id="teal-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#08796e" d="M0 0 10 5 0 10Z"/></marker>
+            <marker id="amber-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#a6490a" d="M0 0 10 5 0 10Z"/></marker>
+          </defs>
+          <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="#2557cb" marker-end="url(#blue-tip)" d="M224 205H270"/><path stroke="#2557cb" marker-end="url(#blue-tip)" d="M474 205H520"/><path stroke="#2557cb" marker-end="url(#blue-tip)" d="M724 205H770"/>
+            <path stroke="#08796e" marker-end="url(#teal-tip)" d="M875 157V96"/><path stroke="#08796e" marker-end="url(#teal-tip)" d="M770 55H725"/><path stroke="#08796e" marker-end="url(#teal-tip)" d="M520 55H137Q125 55 125 67V157"/>
+            <path stroke="#a6490a" marker-end="url(#amber-tip)" d="M332 254V304"/><path stroke="#a6490a" marker-end="url(#amber-tip)" d="M413 303V254"/>
+          </g>
+        </svg>
+        <span class="route-label feedback">提炼错误机理，构造下一轮任务</span>
+        <span class="route-label again">复验后回流</span>
+      </div>
+    </section>
+    <section id="detail" class="detail" aria-live="polite" aria-atomic="true"></section>
+  </main>
+</body>
+</html>
