@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GEE v3 任务构造技术路线，从工作卡和错误机理卡到可执行、可判分的 Cowork 任务。">
+  <title>任务构造技术路线 · LongCat Cowork</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="route.css">
+</head>
+<body>
+  <main class="route-page">
+    <nav class="breadcrumbs" aria-label="当前位置">
+      <a href="../#tasks">Cowork 能力提升闭环</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">任务构造</span>
+    </nav>
+    <header class="route-header">
+      <h1>任务构造技术路线</h1>
+      <p>将真实工作场景和已确认的失败机理，转化为可执行、可判分的 GEE v3 任务。</p>
+    </header>
+
+    <section class="route-overview" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <h2 id="overview-title">六阶段流程</h2>
+        <a class="outline-link" href="technical-route.png" target="_blank" rel="noopener">查看路线图原图（新标签页）</a>
+      </div>
+      <figure>
+        <img src="technical-route.png" width="1730" height="824" alt="六阶段任务构造路线。卡片蒸馏、设计与评审、构建与判分闸、产物探针与加固、材料复核与打包、发布执行与裁判。裁判确认的真实失败回流为下一轮错误机理卡。">
+      </figure>
+      <nav class="phase-nav" aria-label="跳转到阶段细节">
+        <a href="#cards">卡片蒸馏</a>
+        <a href="#design">设计与评审</a>
+        <a href="#judge">构建与判分闸</a>
+        <a href="#probe">产物探针与加固</a>
+        <a href="#package">材料复核与打包</a>
+        <a href="#rollout">发布、执行与裁判</a>
+      </nav>
+    </section>
+
+    <section class="route-detail" aria-labelledby="details-title">
+      <h2 id="details-title">各阶段如何验收</h2>
+      <ol class="phase-list">
+        <li id="cards">
+          <h3>卡片蒸馏</h3>
+          <p>从工作场景提炼目标、约束、流程和交付物，形成工作卡。从已判分的失败中提炼错误决策、触发条件和正确做法，形成错误机理卡。</p>
+          <p class="phase-evidence"><strong>验收</strong> 保留可迁移的机理，做脱敏和去污染，冻结本批次卡片来源。</p>
+        </li>
+        <li id="design">
+          <h3>设计与评审</h3>
+          <p>组合工作卡与机理卡，把判断点落到材料事实里，设计陷阱并编写 20–35 条 rubric。逐项列出替代解读，有反证时写明反证，仍合理的解读由 rubric 一并接受。</p>
+          <p class="phase-evidence"><strong>验收</strong> 核心设定有问题就退回重设计，局部 rubric 问题按评审意见修订。</p>
+        </li>
+        <li id="judge">
+          <h3>构建与判分闸</h3>
+          <p>生成任务材料、参考产物和每个陷阱对应的错误产物，用实际判分器对两类产物逐项评分。</p>
+          <p class="phase-evidence"><strong>验收</strong> 参考产物必须通过全部 rubric，每份错误产物必须在它对应的 rubric 上失分。</p>
+        </li>
+        <li id="probe">
+          <h3>产物探针与加固</h3>
+          <p>让目标模型只看执行侧材料并实际生成交付物。若它避开所有陷阱，把它写出的求解脚本反馈给设计者，针对暴露的默认假设加固，默认最多两轮。</p>
+          <p class="phase-evidence"><strong>验收</strong> 记录探针结果。单次探针只决定是否继续加固，正式难度由发布后的真实执行与裁判确认。</p>
+        </li>
+        <li id="package">
+          <h3>材料复核与打包</h3>
+          <p>核对生成的材料、任务要求和填充后的 rubric 是否一致。对执行包和评分包做配对读回，并核查来源、敏感信息及去污染结果。</p>
+          <p class="phase-evidence"><strong>交付</strong> <code>main/</code> 提供任务与环境，<code>ref/</code> 保存 rubric 和参考答案，供判分侧使用。</p>
+        </li>
+        <li id="rollout">
+          <h3>发布、执行与裁判</h3>
+          <p>在真实 Harness 中跑任务。对照材料、最终产物和失败 rubric，判定是模型决策错误、题目缺陷还是执行异常。两次抽样裁判有分歧时交人工复核。</p>
+          <p class="phase-evidence"><strong>回流</strong> 将有证据的真实失败抽象为新机理卡。题目的难度证据与题包可交付性分别复核。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="route-example" aria-labelledby="case-title">
+      <h2 id="case-title">示例 · 月报版本选择</h2>
+      <p>假设一次评测中，Agent 误用了修改时间较新的草稿，导致月报汇总偏差。把这类错误抽象为「用时间排序代替审批状态判断」，再放进新任务。</p>
+      <dl>
+        <div><dt>构造材料</dt><dd>提供一份较早的已审批文件、一份较新的草稿，以及能核实审批状态的登记表。</dd></div>
+        <div><dt>双向判分</dt><dd>参考产物使用已审批文件并给出正确汇总。陷阱产物使用更新的草稿，须在数据来源对应的 rubric 上失分。</dd></div>
+        <div><dt>裁判与回流</dt><dd>若真实执行用了草稿，就对照登记表、调用记录和最终产物核验。确认有决策错误后，将触发条件与正确做法记入机理卡。</dd></div>
+      </dl>
+    </section>
+    <footer class="route-footer"><a class="outline-link" href="../#tasks">返回流程总览</a></footer>
+  </main>
+</body>
+</html>

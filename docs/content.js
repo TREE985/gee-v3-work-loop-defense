@@ -1,5 +1,5 @@
 window.GEE_NODES = [
-  {id:'tasks', title:'任务构造', hint:'题面 · 环境 · Rubric', group:'main', stage:'训练主线',
+  {id:'tasks', page:'task-synthesis/', title:'任务构造', hint:'题面 · 环境 · Rubric', group:'main', stage:'训练主线',
    intro:'把真实工作场景和已确认的错误机理，变成能在环境中执行、能用证据评分的任务。',
    items:[['构造','用工作卡保留业务目标和约束，用错误机理卡定义新题要区分的判断。'],['验收','核查材料是否足以作答，检查参考产物和已知错误产物能否被 rubric 区分。']],
    output:'独立的执行题包与评分题包。'},

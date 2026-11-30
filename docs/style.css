@@ -42,3 +42,7 @@ dt{font-weight:700;color:var(--ink)}
 @media(max-width:400px){main{padding:13px}.masthead{flex-direction:column;gap:10px}.facts>div{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{main{padding:0}.present{display:none}.workspace,.detail{break-inside:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+a.node{text-decoration:none;gap:4px}
+.node .node-link-label{color:var(--blue);font-weight:700}
+a:focus-visible{outline:3px solid #0b172c;outline-offset:4px}

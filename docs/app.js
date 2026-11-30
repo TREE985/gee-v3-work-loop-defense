@@ -12,7 +12,9 @@ function element(tag, text, className) {
 
 function render(id) {
   const node = nodes.find(item => item.id === id) || nodes[0];
-  controls.forEach((button, key) => button.setAttribute('aria-pressed', String(key === node.id)));
+  controls.forEach((control, key) => {
+    if (control.tagName === 'BUTTON') control.setAttribute('aria-pressed', String(key === node.id));
+  });
   detail.dataset.group = node.group;
   const heading = element('div', '', 'detail-heading');
   heading.append(element('span', node.stage, 'kicker'), element('h2', node.title), element('p', node.intro));
@@ -30,30 +32,36 @@ function updateFromLink() {
 }
 
 for (const node of nodes) {
-  const button = element('button', '', 'node');
-  button.type = 'button';
-  button.dataset.node = node.id;
-  button.dataset.group = node.group;
-  button.setAttribute('aria-controls', 'detail');
-  button.append(element('strong', node.title), element('span', node.hint));
-  button.addEventListener('click', () => {
-    if (window.location.hash === '#' + node.id) render(node.id);
-    else window.location.hash = node.id;
-  });
-  controls.set(node.id, button);
-  diagram.append(button);
+  const control = element(node.page ? 'a' : 'button', '', 'node');
+  control.dataset.node = node.id;
+  control.dataset.group = node.group;
+  control.append(element('strong', node.title), element('span', node.hint));
+  if (node.page) {
+    control.href = node.page;
+    control.append(element('span', '查看技术路线', 'node-link-label'));
+  } else {
+    control.type = 'button';
+    control.setAttribute('aria-controls', 'detail');
+    control.addEventListener('click', () => {
+      if (window.location.hash === '#' + node.id) render(node.id);
+      else window.location.hash = node.id;
+    });
+  }
+  controls.set(node.id, control);
+  diagram.append(control);
 }
 
 diagram.addEventListener('keydown', event => {
   if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
-  const buttons = Array.from(controls.values());
-  const index = buttons.indexOf(document.activeElement);
+  const items = Array.from(controls.values());
+  const index = items.indexOf(document.activeElement);
   if (index < 0) return;
   event.preventDefault();
   const delta = event.key === 'ArrowRight' ? 1 : -1;
-  const next = buttons[(index + delta + buttons.length) % buttons.length];
+  const next = items[(index + delta + items.length) % items.length];
   next.focus();
-  next.click();
+  if (next.tagName === "A") window.location.hash = next.dataset.node;
+  else next.click();
 });
 window.addEventListener('hashchange', updateFromLink);
 updateFromLink();
