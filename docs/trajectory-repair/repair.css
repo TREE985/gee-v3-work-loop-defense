@@ -1,0 +1,79 @@
+.repair-page {
+  --repair-accent: #8d3d06;
+  --repair-tint: #fff5ec;
+}
+
+.repair-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.repair-page .repair-option,
+.repair-section {
+  padding: clamp(16px, 2.6vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+}
+
+.repair-page .repair-option {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+  border-top: 3px solid var(--repair-accent);
+}
+
+.repair-option:hover,
+.repair-section:target {
+  border-color: var(--repair-accent);
+}
+
+.repair-option h2,
+.repair-section h2 {
+  margin-top: 0;
+}
+
+.repair-option p,
+.repair-section p,
+.repair-steps li {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.repair-option strong {
+  color: var(--repair-accent);
+}
+
+.repair-section {
+  margin-top: var(--section-gap);
+  scroll-margin-top: 16px;
+}
+
+.repair-steps {
+  display: grid;
+  gap: 12px;
+  padding-left: 1.45em;
+}
+
+.repair-steps strong {
+  color: var(--ink);
+}
+
+.repair-note {
+  margin: 20px 0 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--repair-tint);
+}
+
+.repair-note strong {
+  margin-right: 6px;
+  color: var(--repair-accent);
+}
+
+@media (max-width: 680px) {
+  .repair-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

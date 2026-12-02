@@ -46,3 +46,5 @@ dt{font-weight:700;color:var(--ink)}
 a.node{text-decoration:none;gap:4px}
 .node .node-link-label{color:var(--blue);font-weight:700}
 a:focus-visible{outline:3px solid #0b172c;outline-offset:4px}
+a.node[data-group="quality"]{gap:2px;padding-block:5px}
+.node[data-group="quality"] .node-link-label{color:var(--amber)}

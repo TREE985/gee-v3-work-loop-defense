@@ -23,7 +23,7 @@ window.GEE_NODES = [
    intro:'定位可举证的决策错误，判断它影响了哪些结果，并把共性问题回流到构题。',
    items:[['现有工作','GEE 归因保留消息索引和原文证据，用来区分模型错误、环境问题与判分争议。'],['后续验证','计划试用 AgentRx 的约束检查和违规日志定位方法。']],
    output:'错误机理卡，作为下一轮任务构造的输入。'},
-  {id:'quality', title:'轨迹质检与纠错', hint:'规则质检 · Mask / 重跑', group:'quality', stage:'轨迹质量',
+  {id:'quality', page:'trajectory-repair/', title:'轨迹质检与纠错', hint:'离线重 Roll · On-policy 指导', group:'quality', stage:'轨迹质量',
    intro:'核查结果合格的轨迹里，有哪些过程动作适合用来监督。',
    items:[['规则质检','按工具回执和消息配对识别明确错误，保留交互历史，调整错误动作的 loss mask。'],['语义纠错待验证','对可重放问题先定位原始证据，再用真实执行与全 rubric 复验修复结果。']],
    output:'通过复验的轨迹回流训练候选。'}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从已确认的失败恢复训练轨迹，比较离线重 Roll 和 on-policy 教师指导的实现与验收。">
+  <title>轨迹修复 · LongCat Cowork</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task-synthesis/route.css">
+  <link rel="stylesheet" href="repair.css">
+</head>
+<body>
+  <main class="route-page repair-page">
+    <nav class="breadcrumbs" aria-label="当前位置">
+      <a href="../#quality">Cowork 能力提升闭环</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">轨迹修复</span>
+    </nav>
+    <header class="route-header">
+      <h1>轨迹修复</h1>
+      <p>从已定位的失败出发，重新执行任务，用真实工具回执、交付物和全量 rubric 验收修复结果。</p>
+    </header>
+
+    <section class="repair-overview" aria-label="两种修复方案">
+      <a class="repair-option" href="#offline">
+        <h2>离线重 Roll</h2>
+        <p>Teacher 从失败轨迹总结经验，Student 带着指导独立重跑。</p>
+        <strong>预期优势 · 节省 Teacher API 成本</strong>
+      </a>
+      <a class="repair-option" href="#on-policy">
+        <h2>On-policy 教师指导</h2>
+        <p>Teacher 按 rubric 检查 Student 当轮生成，Student 根据反馈重采样。</p>
+        <strong>预期优势 · 更细粒度地纠正过程错误</strong>
+      </a>
+    </section>
+
+    <section id="offline" class="repair-section" aria-labelledby="offline-title">
+      <h2 id="offline-title">离线重 Roll</h2>
+      <ol class="repair-steps">
+        <li><strong>总结失败经验。</strong> Teacher 读取失败轨迹、相关 rubric 和实际产物，提取出错的决策、可核验的证据以及下次可执行的核查动作。相同根因可以共用一条经验。</li>
+        <li><strong>编写指导并去污。</strong> 在重跑 prompt 里明确禁止伪造工具结果、直接写入预期值、读取评分侧文件或修改测试。对经验、指导和导出轨迹做 n-gram 重合检查，使用私有 rubric、参考答案和受保护题面作比对库。对常见模板语句单独核验，将命中的专有片段改写为通用检查动作后复查。</li>
+        <li><strong>恢复初始环境并重跑。</strong> Student 拿到原题、公开材料和通过去污的指导，从任务初始状态独立执行。Teacher 在生成经验时参与一次，同一份指导可用于多次采样。各次工具回执和产物来自当次执行。</li>
+        <li><strong>独立复验。</strong> 对实际产物重新跑全量 rubric，检查先前失败项是否恢复、原先通过项是否回退，以及执行中有没有绕过任务要求。</li>
+      </ol>
+      <p class="repair-note"><strong>成本从哪里省</strong> 同一份经验可复用给多个 rollout。Teacher 的调用量主要随经验条数增长，Student 执行轮数增加时无需逐轮追加 Teacher 调用。</p>
+    </section>
+
+    <section id="on-policy" class="repair-section" aria-labelledby="online-title">
+      <h2 id="online-title">On-policy 教师指导</h2>
+      <p>每轮先由当前 Student 策略出一版候选动作。Teacher 在评分侧查看 rubric 和这一轮的实际上下文，给出证据化反馈，再由 Student 决定下一次生成。</p>
+      <ol class="repair-steps">
+        <li><strong>Student 生成候选轮。</strong> 输入是用户任务、已接受的消息历史和真实工具回执。先缓存候选回复或一批候选工具调用，等待审核后再执行写操作。</li>
+        <li><strong>Teacher 按可判断的 rubric 审核。</strong> 输入包括题面、私有 rubric、已确认的轨迹前缀、当轮候选以及相关文件或工具回执。对尚需后续产物才能核验的项标记待验证。输出建议落到四个字段 <code>decision</code>（通过、重采样或待复核）、<code>affected_rubrics</code>、<code>evidence</code>、<code>hint</code>。原始 rubric ID 和审核证据留在监督侧，Student 只收到基于它可见材料、可以执行的提示。</li>
+        <li><strong>通过则执行，发现问题则重采样。</strong> 审核通过时，执行候选工具调用，并把实际回执加入历史。需要修改时，从同一个已确认前缀加上提示，交给 Student 重新生成，再审核新候选。每轮设定重试上限，耗尽后把整条送复核或放弃。若错误要等工具执行后才显现，能恢复状态时从该轮快照重跑。已经发生且无法撤回的操作须保留在历史中，或放弃该样本。</li>
+        <li><strong>逐轮重复，结束后独立打分。</strong> 用全量 rubric 验证最终交付物，核对哪些轮次受到指导。导出普通 Student 轨迹前，要确认保留的上下文足以支持其动作。依赖教师提示才能解释的样本可作为带反馈轨迹保留，或把对应动作移出监督。教师私有上下文和被拦截的候选保存在审计记录中。</li>
+      </ol>
+      <p class="repair-note"><strong>质量从哪里来</strong> Teacher 能看到 Student 当下的候选和已发生的工具反馈，可以在错误执行前拦截，或在后续证据出现时定位根因。预期能减少错误传播，代价是随生成轮数和重采样次数增加的调用与等待时间。</p>
+    </section>
+
+    <section class="route-example" aria-labelledby="repair-case">
+      <h2 id="repair-case">同一个错误，两种修法</h2>
+      <p>示例中的 Student 拿了更新时间较新的月报草稿。正确版本需要查审批登记表，再从明细重算。</p>
+      <dl>
+        <div><dt>离线重 Roll</dt><dd>Teacher 将错误抽象成「先核对文件是否生效，再选择数据源」。将经验写进重跑 prompt，Student 从初始工作区重新做题。</dd></div>
+        <div><dt>On-policy 指导</dt><dd>Student 本轮准备读取最新草稿。Teacher 根据已读材料指出「核对登记表中的生效状态」，Student 从同一前缀重新选文件，再用工具执行。</dd></div>
+        <div><dt>最终验收</dt><dd>核对轨迹是否实际读了生效版本，交付物是否由明细算出，全部 rubric 是否通过。按同题记录通过率、Teacher 调用量和重试次数。</dd></div>
+      </dl>
+    </section>
+    <footer class="route-footer"><a class="outline-link" href="../#quality">返回流程总览</a></footer>
+  </main>
+</body>
+</html>
