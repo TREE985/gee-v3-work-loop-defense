@@ -50,12 +50,6 @@
   content: "";
 }
 
-.branches li.provisional,
-.branches li.provisional::before {
-  border-style: dashed;
-  border-color: #b29e78;
-}
-
 .branches summary {
   padding: 6px;
   cursor: pointer;
