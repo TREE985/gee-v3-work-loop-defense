@@ -1,0 +1,175 @@
+.attribution-page {
+  max-width: 1360px;
+}
+
+.attribution-grid {
+  display: grid;
+  grid-template-columns: minmax(210px, .85fr) minmax(190px, .8fr) minmax(260px, 1.35fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.attribution-panel {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 23px);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+}
+
+.attribution-panel h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.attribution-panel p,
+.tree-legend {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.branches,
+.branches ul {
+  margin: 0;
+  padding-left: 15px;
+  list-style: none;
+}
+
+.branches li {
+  position: relative;
+  padding: 4px 0 4px 12px;
+  border-left: 2px solid #a9cec9;
+}
+
+.branches li::before {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 9px;
+  border-top: 2px solid #a9cec9;
+  content: "";
+}
+
+.branches li.provisional,
+.branches li.provisional::before {
+  border-style: dashed;
+  border-color: #b29e78;
+}
+
+.branches summary {
+  padding: 6px;
+  cursor: pointer;
+  color: var(--teal);
+}
+
+.branches button,
+.case-list button {
+  width: 100%;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.branches button:hover,
+.case-list button:hover {
+  background: #f2f8f7;
+}
+
+.branches button[aria-pressed="true"],
+.case-list button[aria-pressed="true"] {
+  border-color: #91c5bd;
+  background: #e9f7f3;
+  color: #086157;
+  font-weight: 650;
+}
+
+.branches small,
+.case-list small {
+  display: block;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.branches small {
+  color: var(--amber);
+}
+
+.tree-legend {
+  margin-bottom: 0;
+  font-size: .875rem;
+}
+
+.attribution-panel .attribution-status {
+  margin: 0 0 5px;
+  color: var(--teal);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.case-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.case-list button {
+  padding: 9px 10px;
+  border-color: var(--line);
+}
+
+.evidence-steps {
+  margin: 0;
+  padding: 0 0 0 16px;
+  list-style: none;
+}
+
+.evidence-steps li {
+  position: relative;
+  padding: 0 0 16px 16px;
+  border-left: 2px solid #a9cec9;
+}
+
+.evidence-steps li::before {
+  position: absolute;
+  top: 5px;
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  content: "";
+}
+
+.evidence-steps li:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+
+.evidence-steps p {
+  margin: 4px 0 0;
+}
+
+.attribution-checks {
+  margin-top: var(--section-gap);
+}
+
+@media (max-width: 870px) {
+  .attribution-grid {
+    grid-template-columns: minmax(210px, .8fr) minmax(0, 1.2fr);
+  }
+
+  .evidence-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 580px) {
+  .attribution-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

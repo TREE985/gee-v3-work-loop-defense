@@ -19,7 +19,7 @@ window.GEE_NODES = [
    intro:'把低分信号还原成可审核的案例，保留模型实际看见和实际执行过的内容。',
    items:[['取证','对齐未通过的 rubric、原始消息、工具回执和最终产物。'],['筛查','标记环境失败、缺失证据和疑似判分争议。']],
    output:'可供语义归因的案例包。'},
-  {id:'attribution', title:'失败归因', hint:'定位决策错误与影响', group:'feedback', stage:'评测反馈',
+  {id:'attribution', page:'failure-attribution/', title:'失败归因', hint:'定位决策错误与影响', group:'feedback', stage:'评测反馈',
    intro:'定位可举证的决策错误，判断它影响了哪些结果，并把共性问题回流到构题。',
    items:[['现有工作','GEE 归因保留消息索引和原文证据，用来区分模型错误、环境问题与判分争议。'],['后续验证','计划试用 AgentRx 的约束检查和违规日志定位方法。']],
    output:'错误机理卡，作为下一轮任务构造的输入。'},

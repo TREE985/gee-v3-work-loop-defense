@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GEE v3 失败归因树，按责任和错误机制定位首个有证据支持的偏离。">
+  <title>失败归因树 · LongCat Cowork</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task-synthesis/route.css">
+  <link rel="stylesheet" href="tree.css">
+  <script src="tree.js" defer></script>
+</head>
+<body>
+  <main class="route-page attribution-page">
+    <nav class="breadcrumbs" aria-label="当前位置">
+      <a href="../#attribution">Cowork 能力提升闭环</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">失败归因</span>
+    </nav>
+    <header class="route-header">
+      <h1>失败归因树</h1>
+      <p>以「单条执行 × 目标 rubric」为单位，找出第一个有证据支持、且能解释失分的动作，再追踪错误怎么传播、哪一步还能补救。</p>
+    </header>
+
+    <section class="attribution-grid" aria-label="归因树与证据">
+      <nav class="attribution-panel" aria-labelledby="tree-title">
+        <h2 id="tree-title">归因分类</h2>
+        <ul class="branches">
+          <li><details open>
+            <summary><strong>1 模型错误</strong></summary>
+            <ul>
+              <li><button data-node="filter">1.1 数据筛选遗漏</button></li>
+              <li><button data-node="literal">1.2 指定字面值未保留</button></li>
+              <li><button data-node="other-model">其他模型错误</button></li>
+              <li class="provisional"><button data-node="independent">独立条件写成互斥分支 <small>候选</small></button></li>
+              <li class="provisional"><button data-node="structure">用外观代替文档结构 <small>候选</small></button></li>
+              <li class="provisional"><button data-node="propagation">上游正确值在下游传错 <small>待验证</small></button></li>
+            </ul>
+          </details></li>
+          <li><button data-node="environment">2 环境或基础设施异常</button></li>
+          <li><button data-node="grading">3 评分争议</button></li>
+          <li><details open>
+            <summary><strong>4 证据不足</strong></summary>
+            <ul>
+              <li><button data-node="interrupted">4.1 工具调用后轨迹中断</button></li>
+              <li><button data-node="other-evidence">其他证据不足</button></li>
+            </ul>
+          </details></li>
+          <li><button data-node="success">5 成功对照</button></li>
+        </ul>
+        <p class="tree-legend">实线为已有节点，虚线为候选或待验证项。</p>
+      </nav>
+
+      <section class="attribution-panel" aria-label="判定条件与案例">
+        <p class="attribution-status" id="node-status"></p>
+        <h2 id="node-title"></h2>
+        <p id="node-rule"></p>
+        <div id="case-list" class="case-list"></div>
+      </section>
+
+      <section class="attribution-panel evidence-panel" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">证据链</h2>
+        <p id="evidence-intro"></p>
+        <ol id="evidence-steps" class="evidence-steps"></ol>
+      </section>
+    </section>
+
+    <section class="route-example attribution-checks" aria-labelledby="checks-title">
+      <h2 id="checks-title">归因如何进入下一轮</h2>
+      <dl>
+        <div><dt>定位首个偏离</dt><dd>记录目标 rubric、动作当时可用的依据，以及实际动作如何导致失分。</dd></div>
+        <div><dt>区分根因与传播</dt><dd>多条 rubric 可以对应同一个根因。记录后续抄用错误值的影响，以及未能发现错误的自检环节。</dd></div>
+        <div><dt>核实后回流</dt><dd>将证据充分、可迁移的模型错误提炼为机理卡，供任务构造或轨迹修复使用。</dd></div>
+      </dl>
+      <p class="tree-legend">案例为脱敏摘要，用于说明判定方法。试标与定向复核样例不代表全量标签占比。</p>
+    </section>
+    <footer class="route-footer"><a class="outline-link" href="../#attribution">返回流程总览</a></footer>
+  </main>
+</body>
+</html>
