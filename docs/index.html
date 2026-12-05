@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="LongCat 基座 Agent 组的 Cowork 能力提升流程，涵盖任务构造、轨迹生产、训练、评测与失败归因。">
-<title>LongCat 基座 Agent 组 · Cowork 能力提升闭环</title>
+<meta name="description" content="Cowork 能力提升流程，涵盖任务构造、轨迹生产、训练、评测与失败归因。">
+<title>Cowork 能力提升闭环</title>
 <link rel="stylesheet" href="style.css">
 <script src="content.js" defer></script>
 <script src="app.js" defer></script>
@@ -12,7 +12,7 @@
 <body>
   <main>
     <header class="masthead">
-      <div><h1>LongCat 基座 Agent 组 · Cowork 能力提升闭环</h1><p>从任务构造到模型评测，把失败证据回流到下一轮数据。</p></div>
+      <div><h1>Cowork 能力提升闭环</h1><p>从任务构造到模型评测，把失败证据回流到下一轮数据。</p></div>
       <button type="button" id="fullscreen" class="present" hidden>全屏演示</button>
     </header>
     <section class="workspace" aria-label="流程总览">
@@ -34,7 +34,16 @@
         <span class="route-label again">复验后回流</span>
       </div>
     </section>
-    <p><a href="task-walkthrough/">从错例到新题 · 查看交互演示 →</a></p>
+    <nav class="task-methods" aria-label="两种任务构造方法">
+      <a class="method-card" href="task-synthesis/">
+        <div><span class="kicker">第一轮 · UserLog</span><h2>基于用户日志的任务构造</h2></div>
+        <p>从用户日志中提取工作卡和错误机理卡，生成题面、环境和评分规则。</p><span class="method-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="method-card" href="task-walkthrough/">
+        <div><span class="kicker">第二轮 · 公开 Benchmark</span><h2>基于公开基准题的任务构造</h2></div>
+        <p>按错误机理匹配种子题，合成新任务，再用定向错答和模型试做验证评分。</p><span class="method-arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
     <section id="detail" class="detail" aria-live="polite" aria-atomic="true"></section>
   </main>
 </body>
